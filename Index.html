@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Automation Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .step-card { display: none; transition: all 0.5s ease; }
+        .active { display: block; }
+        .animate-bounce-slow { animation: bounce 3s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    </style>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <div class="max-w-4xl mx-auto p-6">
+        <header class="text-center my-10">
+            <h1 class="text-4xl font-bold text-blue-400 mb-2">🚀 API Automation Academy</h1>
+            <p class="text-slate-400">From Beginner to Automation Pro in 4 Steps</p>
+        </header>
+
+        <div id="step1" class="step-card active bg-slate-800 p-8 rounded-2xl border-l-8 border-blue-500 shadow-2xl">
+            <h2 class="text-2xl font-bold mb-4">Step 1: What is an API? 🤖</h2>
+            <p class="mb-4 text-lg text-slate-300">An <b>API</b> (Application Programming Interface) is a secret doorway that lets one app ask another app for information.</p>
+            
+            <div class="bg-slate-700 p-4 rounded-lg flex items-center justify-around my-6">
+                <div class="text-center">🏠<br>App A</div>
+                <div class="text-blue-400 animate-pulse text-2xl">➡️ API ➡️</div>
+                <div class="text-center">🏠<br>App B</div>
+            </div>
+
+            <p class="italic text-sm text-blue-300 italic">"Hey Gmail, let me know when I get a new email so I can tell Slack!"</p>
+            <button onclick="showStep(2)" class="mt-6 bg-blue-600 hover:bg-blue-500 px-6 py-2 rounded-full font-bold">Next: No-Code Magic →</button>
+        </div>
+
+        <div id="step2" class="step-card bg-slate-800 p-8 rounded-2xl border-l-8 border-green-500 shadow-2xl">
+            <h2 class="text-2xl font-bold mb-4">Step 2: Use a "Translation" Tool 🛠️</h2>
+            <p class="mb-4 text-lg text-slate-300 text-slate-300">You don't need to write code to use APIs yet. Use <b>Zapier</b> or <b>Make.com</b>. They are like universal adapters.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="bg-green-900/30 p-4 rounded-lg border border-green-500">
+                    <h3 class="font-bold">The Trigger ⚡</h3>
+                    <p class="text-sm">"When a new person fills out a form on our website..."</p>
+                </div>
+                <div class="bg-blue-900/30 p-4 rounded-lg border border-blue-500">
+                    <h3 class="font-bold">The Action 🎬</h3>
+                    <p class="text-sm">"...Send their info to ChatGPT to draft an intro email automatically."</p>
+                </div>
+            </div>
+            <button onclick="showStep(1)" class="text-slate-400 mr-4">Back</button>
+            <button onclick="showStep(3)" class="mt-6 bg-green-600 hover:bg-green-500 px-6 py-2 rounded-full font-bold">Next: The "Key" →</button>
+        </div>
+
+        <div id="step3" class="step-card bg-slate-800 p-8 rounded-2xl border-l-8 border-yellow-500 shadow-2xl">
+            <h2 class="text-2xl font-bold mb-4">Step 3: The Secret Key 🔑</h2>
+            <p class="mb-4 text-lg text-slate-300">To talk to an API, you need an <b>API Key</b>. It's like a VIP password that tells the app who you are.</p>
+            
+            <div class="bg-yellow-900/20 border-2 border-dashed border-yellow-600 p-6 rounded-xl text-center">
+                <code class="text-yellow-400">sk-ant-api03-xxxxxxxxxxxxxx</code>
+                <p class="text-xs mt-2 text-slate-400">Never share your key with anyone! It's like your house key.</p>
+            </div>
+            <button onclick="showStep(2)" class="text-slate-400 mr-4 mt-6">Back</button>
+            <button onclick="showStep(4)" class="mt-6 bg-yellow-600 hover:bg-yellow-500 px-6 py-2 rounded-full font-bold">Next: Advanced Mode →</button>
+        </div>
+
+        <div id="step4" class="step-card bg-slate-800 p-8 rounded-2xl border-l-8 border-purple-500 shadow-2xl">
+            <h2 class="text-2xl font-bold mb-4">Step 4: Real-Time Communication 📡</h2>
+            <p class="mb-4 text-lg text-slate-300">Advanced automation uses <b>Webhooks</b>. Instead of checking for updates every 10 minutes, the app "calls" you the second something happens.</p>
+            
+            <ul class="list-disc list-inside text-slate-300 space-y-2">
+                <li><b>GET:</b> "Give me data."</li>
+                <li><b>POST:</b> "Send this data."</li>
+                <li><b>JSON:</b> The simple language apps use to talk.</li>
+            </ul>
+
+            <div class="mt-8 p-4 bg-purple-900/30 rounded-lg">
+                <p class="font-mono text-xs text-purple-300"> { "status": "success", "message": "Automation Complete!" } </p>
+            </div>
+            
+            <button onclick="showStep(3)" class="text-slate-400 mr-4 mt-6">Back</button>
+            <button onclick="location.reload()" class="mt-6 bg-purple-600 hover:bg-purple-500 px-6 py-2 rounded-full font-bold">Restart Lesson</button>
+        </div>
+    </div>
+
+    <script>
+        function showStep(stepNum) {
+            document.querySelectorAll('.step-card').forEach(card => card.classList.remove('active'));
+            document.getElementById('step' + stepNum).classList.add('active');
+        }
+    </script>
+</body>
+</html>
